@@ -1,0 +1,62 @@
+[site]
+title = "Songhao Zhang"
+description = "Machine Learning Systems, Quantum Error Correction, Compilers, and Algebraic Algorithms."
+favicon = "/favicon.svg"
+last_updated = "September 13, 2026"
+
+[author]
+name = "Songhao Zhang"
+title = "Machine Learning Systems / QEC / Compilers"
+institution = "University of Illinois Urbana-Champaign"
+avatar = "/Profile Photo_1.png"
+
+[social]
+email = "sz73@illinois.edu"
+github = "https://github.com/edirent"
+
+[features]
+enable_likes = false
+enable_one_page_mode = true
+
+[i18n]
+enabled = false
+locales = ["zh", "en"]
+default_locale = "en"
+mode = "fixed"
+fixed_locale = "en"
+persist = false
+switcher = false
+
+[i18n.labels]
+zh = "中文"
+en = "English"
+
+[[navigation]]
+title = "About"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "Publications"
+type = "page"
+target = "publications"
+href = "/publications"
+
+[[navigation]]
+title = "Experience"
+type = "page"
+target = "experience"
+href = "/experience"
+
+[[navigation]]
+title = "Projects"
+type = "page"
+target = "projects"
+href = "/projects"
+
+[[navigation]]
+title = "Contact"
+type = "link"
+target = "contact"
+href = "mailto:sz73@illinois.edu"

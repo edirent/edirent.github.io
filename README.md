@@ -1,209 +1,141 @@
-﻿# WowPage
+<div align="center">
+  <img src="./logo.png" alt="PRISM Logo" height="100"/>
+</div>
 
-WowPage is a clean, responsive academic homepage built with Jekyll and adapted from the Academic Pages theme. It is designed for students, researchers, and engineers who want a personal website for introducing their profile, publications, projects, experience, awards, talks, services, and CV.
+# PRISM
 
-Template is originated from [selen-suyue.github.io](https://selen-suyue.github.io/).
-Example：[wd7ang.github.io](https://wd7ang.github.io).
-## Features
+**English** · [中文](README_cn.md) · [Demo](https://prism-demo.pages.dev)  · [Changelog](CHANGELOG.md)
 
-- Academic-style homepage with author profile sidebar
-- Single-page navigation for news, experience, publications, projects, awards, services, and talks
-- Custom homepage styling through `assets/css/home.css`
-- Publication filtering on the homepage
-- CV link support through the navigation menu
-- Social profile fields managed from `_config.yml`
-- GitHub Pages compatible Jekyll setup
-- Sitemap and feed support through Jekyll plugins
+**If you like this project, please give it a star ⭐️**
 
-## Project Structure
+PRISM stands for **P**ortfolio & **R**esearch **I**nterface **S**ite **M**aker. It is a modern, configurable, and high-performance personal website template built with Next.js, Tailwind CSS, and TypeScript. It is designed for researchers, developers, and academics to showcase their work, publications, and portfolio with ease.
 
-```text
-.
-├── _config.yml              # Main site configuration and author metadata
-├── _data/
-│   ├── navigation.yml       # Header navigation links
-│   ├── authors.yml          # Optional author data
-│   └── ui-text.yml          # Theme UI text
-├── _includes/               # Reusable Liquid partials
-├── _layouts/                # Page layout templates
-├── _pages/                  # Main site pages, including the homepage
-├── _sass/                   # Theme Sass source files
-├── assets/                  # CSS, JavaScript, and theme assets
-├── images/                  # Profile, logos, publication images, and other media
-├── markdown_generator/      # Helper scripts/templates for generating markdown content
-├── talkmap/                 # Talk map page assets
-├── Gemfile                  # Ruby/Jekyll dependencies
-├── package.json             # JavaScript build dependencies and scripts
-└── LICENSE
-```
+Feel free to customize your own version of PRISM with coding agents.
 
-## Getting Started
+![PRISM Preview](screenshot.png)
+
+## ✨ Features
+
+*   **📄 Configuration-Driven**: Manage your entire site's content using simple `TOML`, `Markdown`, and `BibTeX` files in the `content/` directory. No code changes required for content updates!
+*   **📚 BibTeX Support**: Directly render your publications from a `.bib` file. Includes search, filtering (Year, Type), and automatic citation generation.
+*   **🎨 Modern Design**: Clean, responsive UI with a beautiful serif/sans-serif typography pairing, smooth animations (Framer Motion), and Dark Mode support.
+*   **⚡️ High Performance**: Built on Next.js 20 with Turbopack. Static export ensures blazing fast load times and easy deployment.
+*   **🔍 SEO Optimized**: Dynamic metadata generation for every page.
+*   **🧩 Dynamic Routing**: Easily add new pages by simply creating a config file.
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-Install the following tools before running the site locally:
-
-- Ruby and Bundler
-- Node.js and npm
-- Git
+*   Node.js 22 or later
+    *   **Important**: Please download and install Node.js manually from [https://nodejs.org/en/download](https://nodejs.org/en/download).
+    *   Better not to use the pre-installed version on your system, as it may be outdated or incompatible.
+*   npm, pnpm, or yarn
 
 ### Installation
 
-Clone the repository and install dependencies:
+1.  **Clone the repository:**
+
+    ```bash
+    git clone https://github.com/xyjoey/PRISM.git
+    cd PRISM
+    ```
+
+2.  **Install dependencies:**
+
+    ```bash
+    npm install
+    ```
+
+3.  **Run the development server:**
+
+    ```bash
+    npm run dev
+    ```
+
+    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## 🛠️ Configuration
+
+All content lives in the `content/` directory.
+
+### 1. Global Site Config (`content/config.toml`)
+Configure your site title, author details, social links, and navigation menu here.
+
+```toml
+[site]
+title = "Your Name"
+description = "Personal website of Your Name"
+url = "https://your-website.com"
+
+[author]
+name = "Your Name"
+title = "PhD Student / Researcher"
+# ...
+
+[features]
+enable_likes = true
+```
+
+### 2. Homepage (`content/about.toml`)
+Customize the "About" section, "News", and "Selected Publications" on the homepage.
+
+### 3. Publications (`content/publications.bib`)
+Export your publications from Google Scholar, Zotero, or Mendeley to `content/publications.bib`. PRISM automatically parses this file to generate your Publications page. Customize the display of publications by changing `selected`, `preview` and `description` keys in the bib file. 
+
+Publication titles support a subset of BibTeX inline formatting commands, including `\textit{}`, `\emph{}`, `\textbf{}`, `\textsc{}`, `\textsuperscript{}` and `\textsubscript{}`.
+
+### 4. Adding New Pages
+To add a new page (e.g., "Projects"), create a TOML file in `content/` (e.g., `content/projects.toml`) and add it to the `navigation` list in `content/config.toml`.
+
+Supported page types:
+*   `text`: Renders Markdown content (Great for CVs, Bio).
+*   `card`: Renders a list of cards (Great for Projects, Awards). Content of each card item supports Markdown.
+*   `publication`: Renders the full publications list with filters.
+
+### 5. I18N Support (`content_<locale>/`)
+PRISM now supports i18n, i.e., multi-language.
+
+*   Default language lives in `content/`.
+*   Additional languages live in `content_<locale>/` (for example: `content_zh/`, `content_en/`).
+*   Keep the same filenames across directories. Example:
+    *   `content/cv.md` (default)
+    *   `content_zh/cv.md`
+*   If a localized file is missing, PRISM automatically falls back to the default `content/` version.
+
+Configure language behavior in `content/config.toml`:
+
+## 📦 Deployment
+
+PRISM is optimized for static deployment.
 
 ```bash
-git clone <your-repository-url>
-cd WowPage
-bundle install
-npm install
+npm run build
 ```
 
-### Run Locally
+This generates a static `out/` directory that can be hosted anywhere.
 
-Start the Jekyll development server:
+👉 **[Read the full Deployment Guide](docs/deployment.md)** for instructions on deploying to **GitHub Pages** and **Cloudflare Pages**.
 
-```bash
-bundle exec jekyll serve
+## 📂 Project Structure
+
+```
+PRISM/
+├── content/              # All user-editable content (TOML, BibTeX, MD)
+├── public/               # Static assets (images, papers)
+├── src/
+│   ├── app/              # Next.js App Router
+│   ├── components/       # React components
+│   ├── lib/              # Utility functions (parsers, config loaders)
+│   └── types/            # TypeScript definitions
+├── next.config.ts        # Next.js configuration
+└── tailwind.config.ts    # Tailwind CSS configuration
 ```
 
-Then open the local URL shown in the terminal, usually:
+## 🤝 Contributing
 
-```text
-http://127.0.0.1:4000/
-```
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-### Build the Site
+## 📄 License
 
-Generate the static site:
-
-```bash
-bundle exec jekyll build
-```
-
-The generated files will be written to `_site/`.
-
-## Customization
-
-### Basic Site Information
-
-Edit `_config.yml` to update the site title, description, URL, author name, biography, affiliation, location, email, avatar, and social links.
-
-Important fields include:
-
-```yaml
-title: "WowPage"
-name: "Your Name"
-description: "A clean academic homepage template."
-author:
-  avatar: "1.png"
-  name: "Your Name"
-  bio: "Student and researcher."
-  location: "City, Country"
-  employer: "Institution or Company"
-  email: "name@example.com"
-```
-
-### Homepage Content
-
-The homepage content is mainly maintained in:
-
-```text
-_pages/about.md
-```
-
-Update this file to edit sections such as news, experience, publications, projects, awards, services, talks, and the introductory text.
-
-### Navigation
-
-Edit the navigation menu in:
-
-```text
-_data/navigation.yml
-```
-
-For example:
-
-```yaml
-main:
-  - title: "News"
-    url: "/#news"
-  - title: "Experience"
-    url: "/#experience"
-  - title: "Pub"
-    url: "/#publications"
-  - title: "CV-En"
-    url: "/files/weidongtang_resume.pdf"
-```
-
-### Images and Media
-
-Place profile photos, organization logos, project images, publication thumbnails, and other visual assets in:
-
-```text
-images/
-```
-
-Reference them from pages using paths such as:
-
-```html
-<img src="images/example.png" alt="Example image">
-```
-
-### JavaScript and CSS
-
-Custom homepage styles can be edited in:
-
-```text
-assets/css/home.css
-```
-
-JavaScript assets are built with npm:
-
-```bash
-npm run build:js
-```
-
-## Deployment
-
-This site is compatible with GitHub Pages.
-
-A typical deployment workflow is:
-
-1. Push the repository to GitHub.
-2. Open the repository settings on GitHub.
-3. Enable GitHub Pages.
-4. Select the branch and folder used for deployment.
-5. Update `url`, `baseurl`, and `repository` in `_config.yml` if needed.
-
-For a user or organization site, the repository is commonly named:
-
-```text
-<username>.github.io
-```
-
-For a project site, set `baseurl` to the repository name:
-
-```yaml
-url: "https://<username>.github.io"
-baseurl: "/<repository-name>"
-```
-
-## Content Checklist
-
-Before publishing, consider updating:
-
-- Author name, bio, institution, location, and email in `_config.yml`
-- Avatar and profile images in `images/`
-- Navigation links in `_data/navigation.yml`
-- Homepage sections in `_pages/about.md`
-- CV file and CV link
-- Publication metadata, project descriptions, and external links
-- Analytics or site verification settings, if needed
-
-## License
-
-This project is released under the MIT License. See `LICENSE` for details.
-
-## Acknowledgements
-
-We appreciate your use of this template and look forward to your contributions. Contributors are welcome to voluntarily submit homepages built with this template for inclusion in our showcase.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

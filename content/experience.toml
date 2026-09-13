@@ -1,0 +1,24 @@
+type = "card"
+title = "Experience"
+description = "Research and engineering work focused on retrieval systems, machine learning infrastructure, and algebraic algorithms."
+
+[[items]]
+title = "Salesforce"
+subtitle = "Member of Technical Staff"
+image = "/salesforce.svg"
+content = "Member of Technical Staff."
+tags = ["Software Engineering", "Cloud", "Enterprise Systems"]
+
+[[items]]
+title = "TAQA"
+subtitle = "Machine Learning Engineering Intern"
+image = "/taqa.png"
+content = "Built production-oriented retrieval and evaluation infrastructure for regulation-focused RAG systems, including hybrid retrieval with graph traversal and HNSW vector search, incremental update workflows, and latency/accuracy profiling."
+tags = ["Machine Learning", "RAG", "Hybrid Retrieval", "HNSW", "Evaluation Infrastructure"]
+
+[[items]]
+title = "UC San Diego"
+subtitle = "Research Assistant"
+image = "/ucsd.png"
+content = "Worked on algebraic acceleration methods for structured finite-field computation, including transformations that reduced selected computations from quadratic complexity to near-linearithmic complexity."
+tags = ["Finite Fields", "Algebraic Algorithms", "Research"]

@@ -1,0 +1,17 @@
+type = "card"
+title = "Projects"
+description = "Selected personal research systems and experimental builds."
+
+[[items]]
+title = "Helix: Quantitative Trading Research Engine"
+subtitle = "Futures trading strategy research"
+link = "https://github.com/edirent/Helix"
+content = "Helix is my personal research framework for futures trading strategy development. It focuses on intraday market behavior, opening-range setups, regime diagnostics, signal evaluation, and backtesting workflows."
+tags = ["Futures Trading", "Backtesting", "Opening Range", "Market Regimes", "Python/C++"]
+
+[[items]]
+title = "SANT: Statistical Audio-Native Transformer"
+subtitle = "Experimental audio modeling"
+link = "https://github.com/edirent/SANT-Statistical-Audio-Native-Transformer"
+content = "SANT is an experimental audio modeling project exploring event-based representations for audio. It studies hard and soft segmentation, differentiable event assignment, event-level statistics, and GPU-aware implementation choices."
+tags = ["Audio Modeling", "Transformers", "Event Representation", "GPU Profiling", "PyTorch"]

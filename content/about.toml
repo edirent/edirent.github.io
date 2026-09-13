@@ -1,0 +1,17 @@
+type = "about"
+title = "About"
+
+[profile]
+research_interests = [
+  "Machine Learning Systems",
+  "Quantum Error Correction",
+  "Compilers",
+  "Algebraic Algorithms",
+  "Futures Trading Research"
+]
+
+[[sections]]
+id = "about"
+type = "markdown"
+source = "bio.md"
+title = "About"

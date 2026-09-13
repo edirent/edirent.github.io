@@ -1,0 +1,4 @@
+type = "publication"
+title = "Publications"
+description = "Research manuscripts and submitted works across machine learning systems, quantum compilers, finite geometry, and number theory."
+source = "publications.bib"

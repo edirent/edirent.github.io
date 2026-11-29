@@ -1,4 +1,4 @@
-import { Publication, PublicationType, ResearchArea } from '@/types/publication';
+import { Publication, PublicationStatus, PublicationType, ResearchArea } from '@/types/publication';
 import { getConfig } from './config';
 import { getRuntimeI18nConfig } from './i18n/config';
 import { parseBibTeXInline } from './bibtexInline';
@@ -19,6 +19,10 @@ const typeMapping: Record<string, PublicationType> = {
   unpublished: 'preprint',
   misc: 'preprint',
 };
+
+const publicationStatuses: readonly PublicationStatus[] = [
+  'published', 'accepted', 'under-review', 'submitted', 'in-preparation', 'draft',
+];
 
 // Convert month names to numbers
 const monthMapping: Record<string, number> = {
@@ -47,12 +51,16 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     const authors = parseAuthors(tags.author || '', highlightNames);
 
     // Parse year and month
-    const year = parseInt(tags.year) || new Date().getFullYear();
+    const targetYear = parseInt(tags.targetyear) || undefined;
+    const year = parseInt(tags.year) || (targetYear ? undefined : new Date().getFullYear());
     const monthStr = tags.month?.toLowerCase() || '';
     const month = monthMapping[monthStr] || (parseInt(monthStr) || undefined);
 
     // Determine type
-    const type = typeMapping[entry.entryType.toLowerCase()] || 'journal';
+    const type = tags.publicationtype === 'workshop' ? 'workshop' : typeMapping[entry.entryType.toLowerCase()] || 'journal';
+    const status = publicationStatuses.find(value => value === tags.status || (
+      value === 'submitted' && !tags.status && tags.note === 'Submitted work'
+    ));
 
     // Parse tags/keywords
     const keywords = tags.keywords?.split(',').map((k: string) => k.trim()) || [];
@@ -71,16 +79,21 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       titleNodes: title.nodes,
       authors,
       year,
+      targetYear,
       month: monthMapping[tags.month?.toLowerCase()] ? String(month) : tags.month,
       type,
-      status: 'published',
+      status,
       tags: keywords,
+      categories: tags.categories?.split(',').map(category => category.trim()).filter(Boolean),
       keywords,
       researchArea: detectResearchArea(tags.title, keywords),
 
       // Optional fields
       journal: cleanBibTeXString(tags.journal),
       conference: cleanBibTeXString(tags.booktitle),
+      venue: cleanBibTeXString(tags.displayvenue),
+      targetVenue: cleanBibTeXString(tags.targetvenue),
+      affiliation: cleanBibTeXString(tags.affiliation),
       volume: tags.volume,
       issue: tags.number,
       pages: tags.pages,
@@ -93,7 +106,10 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       preview,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code']),
+      bibtex: reconstructBibTeX(entry, [
+        'selected', 'preview', 'description', 'keywords', 'code',
+        'categories', 'status', 'displayvenue', 'targetvenue', 'targetyear', 'affiliation', 'publicationtype',
+      ]),
     };
 
     // Clean up undefined fields
@@ -106,7 +122,8 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     return publication;
   }).sort((a: Publication, b: Publication) => {
     // Sort by year (descending), then by month if available
-    if (b.year !== a.year) return b.year - a.year;
+    const yearDifference = (b.targetYear ?? b.year ?? 0) - (a.targetYear ?? a.year ?? 0);
+    if (yearDifference) return yearDifference;
 
     // For month comparison, treat missing months as January (1) to ensure they appear last within the year
     const monthA = typeof a.month === 'string' ?

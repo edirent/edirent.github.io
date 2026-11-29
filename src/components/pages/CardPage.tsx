@@ -86,6 +86,9 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                                         </span>
                                     )}
                                 </div>
+                                {item.organization && (
+                                    <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{item.organization}</p>
+                                )}
                                 {item.subtitle && (
                                     <p className={`${embedded ? "text-sm" : "text-base"} text-accent font-medium mt-2 mb-3`}>{item.subtitle}</p>
                                 )}

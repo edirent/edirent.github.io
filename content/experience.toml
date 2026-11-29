@@ -1,6 +1,14 @@
 type = "card"
 title = "Experience"
-description = "Research and engineering work focused on retrieval systems, machine learning infrastructure, and algebraic algorithms."
+description = "Research and engineering across quantum error correction, AI infrastructure, machine learning systems, and algebraic algorithms."
+
+[[items]]
+title = "Taiyi Quantum"
+organization = "Taiyi Quantum Science & Technology Co., Ltd."
+subtitle = "Quantum Error Correction Research Scientist"
+image = "/taiyi-quantum.png"
+content = "Research on quantum error correction and scalable decoding architectures for fault-tolerant quantum computing, with an emphasis on partitioned decoding, cross-block error correlations, algebraic optimization, and computationally efficient decoding systems for logical quantum circuits."
+tags = ["Quantum Error Correction", "Fault-Tolerant Quantum Computing", "Quantum Decoding", "qLDPC Codes", "Surface Codes", "Algebraic Algorithms"]
 
 [[items]]
 title = "Salesforce"

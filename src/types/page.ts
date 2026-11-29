@@ -7,6 +7,7 @@ export interface BasePageConfig {
 export interface PublicationPageConfig extends BasePageConfig {
     type: 'publication';
     source: string;
+    categories?: string[];
 }
 
 export interface TextPageConfig extends BasePageConfig {
@@ -16,6 +17,7 @@ export interface TextPageConfig extends BasePageConfig {
 
 export interface CardItem {
     title: string;
+    organization?: string;
     subtitle?: string;
     date?: string;
     content?: string;

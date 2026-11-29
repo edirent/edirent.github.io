@@ -1,22 +1,44 @@
-@misc{zhang2026critical,
+@unpublished{zhang-song-quinn,
   selected = {true},
-  title = {Critical Prefix Rigidity of the Syracuse Map},
-  author = {Songhao Zhang},
-  year = {2026},
-  month = may,
-  note = {Preprint},
-  description = {A number-theoretic preprint studying deterministic obstructions to least counterexamples of the Collatz conjecture through the accelerated Syracuse map. The paper derives critical-prefix constraints, compatibility formulae for exponent words, and two-adic shadowing restrictions for eventually periodic subcritical patterns.},
-  keywords = {Number Theory, Syracuse Map, Two-Adic Analysis}
+  title = {{Quinn: Making Every Measurement Count in Reinforcement Learning}},
+  author = {Songhao Zhang and Zhenghan Song},
+  targetvenue = {ACM International Conference on Supercomputing (ICS 2027)},
+  targetyear = {2027},
+  status = {under-review},
+  note = {Under review. Target venue: ACM International Conference on Supercomputing (ICS 2027).},
+  description = {Quinn investigates how hardware-induced measurement uncertainty distorts reward signals and GRPO advantage estimation in reinforcement learning for GPU code optimization. It explores hardware-aware reward estimation through interleaved and paired execution, online uncertainty estimation, and advantage-aware measurement scheduling. The framework aims to maximize training-signal fidelity under constrained GPU measurement budgets through cost-aware adaptive sampling. Preliminary experiments across 30 tasks and 180 candidate programs characterize the impact of GPU contention and inefficient measurement allocation.},
+  categories = {ML Systems, AI Infrastructure},
+  keywords = {AI Infrastructure, Reinforcement Learning Systems, GPU Performance, Hardware-Aware Optimization, GRPO, Adaptive Sampling}
 }
 
-@misc{zhang2026tracezero,
+@unpublished{zhang-hu-seamwise,
   selected = {true},
-  title = {Trace-Zero Scattered Subspaces and Non-Extendable MRD Codes},
+  title = {{Seamwise: Boundary Repair for Partitioned Decoding of Logical Quantum Circuits}},
+  author = {Songhao Zhang and Tianjie Hu},
+  affiliation = {Taiyi Quantum Science & Technology Co., Ltd.},
+  targetvenue = {IEEE International Conference on Quantum Computing and Engineering (QCE 2027)},
+  targetyear = {2027},
+  status = {under-review},
+  note = {Under review. Target venue: IEEE International Conference on Quantum Computing and Engineering (QCE 2027).},
+  description = {Seamwise introduces a post-partition boundary repair framework for quantum error correction decoding of logical quantum circuits. It restores cross-partition error correlations through syndrome-preserving conditional local decoding and likelihood descent, supported by an algebraic characterization of repairability. On four-block, distance-5 surface-code circuits, Seamwise reduces logical failure rates by 7.4–8.6 percentage points across four underlying decoders, corresponding to relative reductions of 30.6%–34.5%. The work also explores bivariate bicycle qLDPC codes and incremental algebraic optimization in a native C++ decoding backend.},
+  categories = {Quantum Error Correction},
+  keywords = {Quantum Error Correction, Fault-Tolerant Quantum Computing, Partitioned Decoding, Surface Codes, qLDPC Codes, Algebraic Algorithms, C++}
+}
+
+@misc{zhang2026more-can-be-worse,
+  selected = {true},
+  title = {{More Can Be Worse: Long-Context Evidence Composition under a Fixed Token Budget}},
   author = {Songhao Zhang},
+  affiliation = {University of Illinois Urbana-Champaign},
   year = {2026},
-  note = {Preprint / manuscript},
-  description = {A mathematical manuscript on trace-zero scattered subspaces and their connection to non-extendable maximum rank distance codes, presented as a finite geometry, coding theory, and algebraic combinatorics work.},
-  keywords = {Finite Geometry, Coding Theory, Algebraic Combinatorics}
+  displayvenue = {NeurIPS 2026 Workshop},
+  publicationtype = {workshop},
+  status = {accepted},
+  note = {Accepted at a NeurIPS 2026 Workshop.},
+  description = {This work identifies the Compressed-Evidence Composition Gap, a phenomenon in which increasing accessible evidence can substantially degrade language model performance under compressed-context interfaces. It introduces PACKET RAG, a question-conditioned residual evidence fusion architecture that maps a variable number of retrieved evidence packets into a fixed four-token continuous representation. Across four question-answering datasets, PACKET RAG improves F1 by 2.8–10.2 points over direct concatenation while decoupling evidence breadth from generation-side interface bandwidth.},
+  abstract = {On 500 HotpotQA test examples, direct concatenation scores 48.5 F1 with 2 evidence packets, 39.2 with 6 packets, and 1.6 with all packets. PACKET RAG keeps a fixed four-token interface while supporting a substantially broader evidence pool. Against sparse evidence selection, the observed average gain is 2.1 F1 and the confidence interval on the independent HotpotQA holdout includes zero.},
+  categories = {ML Systems, LLMs & RAG},
+  keywords = {Large Language Models, Long-Context Modeling, Retrieval-Augmented Generation, Representation Learning, Context Compression, Evidence Composition}
 }
 
 @misc{zhang2026autoancilla,
@@ -25,6 +47,7 @@
   author = {Songhao Zhang and others},
   year = {2026},
   note = {Submitted work},
+  categories = {Quantum Error Correction, Quantum Compilers},
   description = {A compiler framework for quantum LDPC code execution that automates ancilla scheduling and syndrome-extraction structure generation, targeting scalable fault-tolerant quantum computing architectures.},
   keywords = {Quantum Error Correction, qLDPC Codes, Compiler Systems, Syndrome Extraction}
 }
@@ -35,6 +58,7 @@
   author = {Songhao Zhang and others},
   year = {2026},
   note = {Submitted work},
+  categories = {Quantum Error Correction, Quantum Compilers},
   description = {A compiler for bivariate bicycle quantum codes that converts compact polynomial specifications into architecture-level artifacts using algebraic decomposition, finite-field structure, and fast logical-operator extraction.},
   keywords = {Quantum Error Correction, Bivariate Bicycle Codes, Finite Fields, Compiler Optimization}
 }

@@ -16,6 +16,7 @@ import { PublicationPageConfig } from '@/types/page';
 import { cn } from '@/lib/utils';
 import { useMessages } from '@/lib/i18n/useMessages';
 import FormattedBibTeXText from './FormattedBibTeXText';
+import PublicationMetadata from './PublicationMetadata';
 
 interface PublicationsListProps {
     config: PublicationPageConfig;
@@ -28,6 +29,7 @@ export default function PublicationsList({ config, publications, embedded = fals
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
     const [selectedType, setSelectedType] = useState<string | 'all'>('all');
+    const [selectedCategory, setSelectedCategory] = useState('all');
     const [showFilters, setShowFilters] = useState(false);
     const [expandedBibtexId, setExpandedBibtexId] = useState<string | null>(null);
     const [expandedAbstractId, setExpandedAbstractId] = useState<string | null>(null);
@@ -37,7 +39,9 @@ export default function PublicationsList({ config, publications, embedded = fals
 
     // Extract unique years and types for filters
     const years = useMemo(() => {
-        const uniqueYears = Array.from(new Set(publications.map(p => p.year)));
+        const uniqueYears = Array.from(new Set(
+            publications.map(p => p.targetYear ?? p.year).filter(year => year !== undefined)
+        ));
         return uniqueYears.sort((a, b) => b - a);
     }, [publications]);
 
@@ -48,19 +52,19 @@ export default function PublicationsList({ config, publications, embedded = fals
 
     // Filter publications
     const filteredPublications = useMemo(() => {
+        const query = searchQuery.trim().toLowerCase();
         return publications.filter(pub => {
-            const matchesSearch =
-                pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.authors.some(author => author.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                pub.journal?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.conference?.toLowerCase().includes(searchQuery.toLowerCase());
-
-            const matchesYear = selectedYear === 'all' || pub.year === selectedYear;
+            const matchesSearch = [
+                pub.title, ...pub.authors.map(author => author.name),
+                pub.journal, pub.conference, pub.venue, pub.targetVenue, ...pub.tags, ...pub.categories ?? [],
+            ].some(value => value?.toLowerCase().includes(query));
+            const matchesYear = selectedYear === 'all' || (pub.targetYear ?? pub.year) === selectedYear;
             const matchesType = selectedType === 'all' || pub.type === selectedType;
+            const matchesCategory = selectedCategory === 'all' || pub.categories?.includes(selectedCategory);
 
-            return matchesSearch && matchesYear && matchesType;
+            return matchesSearch && matchesYear && matchesType && matchesCategory;
         });
-    }, [publications, searchQuery, selectedYear, selectedType]);
+    }, [publications, searchQuery, selectedYear, selectedType, selectedCategory]);
 
     return (
         <motion.div
@@ -79,7 +83,6 @@ export default function PublicationsList({ config, publications, embedded = fals
 
             {/* Search and Filter Controls */}
             <div className="mb-8 space-y-4">
-                {/* ... (keep existing controls) ... */}
                 <div className="flex flex-col sm:flex-row gap-4">
                     <div className="relative flex-grow">
                         <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-neutral-400" />
@@ -93,6 +96,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                     </div>
                     <button
                         onClick={() => setShowFilters(!showFilters)}
+                        aria-expanded={showFilters}
                         className={cn(
                             "flex items-center justify-center px-4 py-2 rounded-lg border transition-all duration-200",
                             showFilters
@@ -114,6 +118,30 @@ export default function PublicationsList({ config, publications, embedded = fals
                             className="overflow-hidden"
                         >
                             <div className="p-4 bg-neutral-50 dark:bg-neutral-800/50 rounded-lg border border-neutral-200 dark:border-neutral-800 flex flex-wrap gap-6">
+                                {!!config.categories?.length && (
+                                    <div className="w-full space-y-2">
+                                        <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                                            {messages.publications.category}
+                                        </p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {['all', ...config.categories].map(category => (
+                                                <button
+                                                    key={category}
+                                                    onClick={() => setSelectedCategory(category)}
+                                                    aria-pressed={selectedCategory === category}
+                                                    className={cn(
+                                                        "px-3 py-1 text-xs rounded-full transition-colors",
+                                                        selectedCategory === category
+                                                            ? "bg-accent text-white"
+                                                            : "bg-white dark:bg-neutral-800 text-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700"
+                                                    )}
+                                                >
+                                                    {category === 'all' ? messages.common.all : category}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                                 {/* Year Filter */}
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300 flex items-center">
@@ -216,7 +244,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         </div>
                                     </div>
                                 )}
-                                <div className="flex-grow">
+                                <div className="min-w-0 flex-grow">
                                     <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary mb-2 leading-tight`}>
                                         <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
                                     </h3>
@@ -233,13 +261,17 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             </span>
                                         ))}
                                     </p>
-                                    <p className="text-sm font-medium text-neutral-800 dark:text-neutral-600 mb-3">
-                                        {pub.journal || pub.conference} {pub.year}
-                                    </p>
+                                    <PublicationMetadata publication={pub} />
 
                                     {pub.description && (
-                                        <p className="text-sm text-neutral-600 dark:text-neutral-500 mb-4 line-clamp-3">
+                                        <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4">
                                             {pub.description}
+                                        </p>
+                                    )}
+
+                                    {pub.tags.length > 0 && (
+                                        <p className="mb-4 text-xs text-neutral-600 dark:text-neutral-400">
+                                            {pub.tags.join(' · ')}
                                         </p>
                                     )}
 

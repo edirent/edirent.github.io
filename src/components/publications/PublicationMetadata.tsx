@@ -7,6 +7,7 @@ const statusLabels: Record<PublicationStatus, string> = {
     submitted: 'Submitted work',
     'in-preparation': 'In Preparation',
     draft: 'Draft',
+    preprint: 'Preprint',
 };
 
 export default function PublicationMetadata({ publication }: { publication: Publication }) {

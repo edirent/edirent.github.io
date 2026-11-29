@@ -70,6 +70,7 @@ export type PublicationType =
   | 'technical-report';
 
 export type PublicationStatus =
+  | 'preprint'
   | 'published'
   | 'accepted'
   | 'under-review'

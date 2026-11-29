@@ -1,7 +1,6 @@
 export interface LocaleMessages {
   common: {
     all: string;
-    copyToClipboard: string;
   };
   navigation: {
     openMainMenu: string;
@@ -33,8 +32,6 @@ export interface LocaleMessages {
     viewAll: string;
   };
   publications: {
-    abstract: string;
-    bibtex: string;
     code: string;
   };
   footer: {
@@ -46,7 +43,6 @@ export interface LocaleMessages {
 const en: LocaleMessages = {
   common: {
     all: 'All',
-    copyToClipboard: 'Copy to clipboard',
   },
   navigation: {
     openMainMenu: 'Open main menu',
@@ -78,8 +74,6 @@ const en: LocaleMessages = {
     viewAll: 'View All',
   },
   publications: {
-    abstract: 'Abstract',
-    bibtex: 'BibTeX',
     code: 'Code',
   },
   footer: {
@@ -91,7 +85,6 @@ const en: LocaleMessages = {
 const zh: LocaleMessages = {
   common: {
     all: '全部',
-    copyToClipboard: '复制到剪贴板',
   },
   navigation: {
     openMainMenu: '打开主菜单',
@@ -123,8 +116,6 @@ const zh: LocaleMessages = {
     viewAll: '查看全部',
   },
   publications: {
-    abstract: '摘要',
-    bibtex: 'BibTeX',
     code: '代码',
   },
   footer: {

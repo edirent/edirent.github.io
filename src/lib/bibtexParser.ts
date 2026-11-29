@@ -21,7 +21,7 @@ const typeMapping: Record<string, PublicationType> = {
 };
 
 const publicationStatuses: readonly PublicationStatus[] = [
-  'published', 'accepted', 'under-review', 'submitted', 'in-preparation', 'draft',
+  'published', 'accepted', 'under-review', 'submitted', 'in-preparation', 'draft', 'preprint',
 ];
 
 // Convert month names to numbers

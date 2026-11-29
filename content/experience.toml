@@ -1,32 +1,26 @@
 type = "card"
 title = "Experience"
-description = "Research and engineering across quantum error correction, AI infrastructure, machine learning systems, and algebraic algorithms."
 
 [[items]]
 title = "Salesforce"
 subtitle = "Member of Technical Staff"
 date = "2027"
 image = "/salesforce.svg"
-content = "Member of Technical Staff."
 
 [[items]]
 title = "Taiyi Quantum"
-organization = "Taiyi Quantum Science & Technology Co., Ltd."
 subtitle = "Quantum Error Correction Research Scientist"
 date = "2026"
 image = "/taiyi-quantum.png"
-content = "Research on quantum error correction and scalable decoding architectures for fault-tolerant quantum computing, with an emphasis on partitioned decoding, cross-block error correlations, algebraic optimization, and computationally efficient decoding systems for logical quantum circuits."
 
 [[items]]
 title = "TAQA"
 subtitle = "Machine Learning Engineering Intern"
 date = "2025"
 image = "/taqa.png"
-content = "Built production-oriented retrieval and evaluation infrastructure for regulation-focused RAG systems, including hybrid retrieval with graph traversal and HNSW vector search, incremental update workflows, and latency/accuracy profiling."
 
 [[items]]
 title = "UC San Diego"
 subtitle = "Research Assistant"
 date = "2025"
 image = "/ucsd.png"
-content = "Worked on algebraic acceleration methods for structured finite-field computation, including transformations that reduced selected computations from quadratic complexity to near-linearithmic complexity."

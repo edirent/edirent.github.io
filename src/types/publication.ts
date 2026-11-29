@@ -39,7 +39,6 @@ export interface Publication {
   code?: string;
   pdfUrl?: string;
   tags: string[];
-  categories?: string[];
   keywords?: string[];
   type: PublicationType;
   status?: PublicationStatus;

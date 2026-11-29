@@ -11,7 +11,9 @@ const statusLabels: Record<PublicationStatus, string> = {
 
 export default function PublicationMetadata({ publication }: { publication: Publication }) {
     const { affiliation, conference, journal, status, targetVenue, venue, year } = publication;
-    const venueLabel = targetVenue ? `Target venue: ${targetVenue}` : venue || [journal || conference, year].filter(Boolean).join(' ');
+    const venueLabel = targetVenue
+        ? [year, `Target venue: ${targetVenue}`].filter(Boolean).join(' · ')
+        : venue || [journal || conference, year].filter(Boolean).join(' ');
 
     return (
         <div className="mb-3 text-sm text-neutral-600 dark:text-neutral-400">

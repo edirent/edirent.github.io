@@ -1,5 +1,3 @@
 type = "publication"
 title = "Publications"
-description = "Research across machine learning systems, AI infrastructure, quantum error correction, and quantum compilers."
 source = "publications.bib"
-categories = ["ML Systems", "AI Infrastructure", "LLMs & RAG", "Quantum Error Correction", "Quantum Compilers"]

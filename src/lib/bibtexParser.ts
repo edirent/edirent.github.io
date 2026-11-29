@@ -84,7 +84,6 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       type,
       status,
       tags: keywords,
-      categories: tags.categories?.split(',').map(category => category.trim()).filter(Boolean),
       keywords,
       researchArea: detectResearchArea(tags.title, keywords),
 
@@ -100,7 +99,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       doi: tags.doi,
       url: tags.url,
       code: tags.code,
-      abstract: cleanBibTeXString(tags.abstract),
+      abstract: tags.abstract?.split(/\r?\n[ \t]*\r?\n/).map(cleanBibTeXString).filter(Boolean).join('\n\n'),
       description: cleanBibTeXString(tags.description || tags.note),
       selected,
       preview,

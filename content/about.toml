@@ -1,17 +1,6 @@
 type = "about"
 title = "About"
 
-[profile]
-research_interests = [
-  "Machine Learning Systems",
-  "AI Infrastructure",
-  "Quantum Error Correction",
-  "Compilers",
-  "Reinforcement Learning Systems",
-  "Algebraic Algorithms",
-  "Futures Trading Research"
-]
-
 [[sections]]
 id = "about"
 type = "markdown"

@@ -33,12 +33,6 @@ export interface LocaleMessages {
     viewAll: string;
   };
   publications: {
-    searchPlaceholder: string;
-    filters: string;
-    year: string;
-    type: string;
-    category: string;
-    noResults: string;
     abstract: string;
     bibtex: string;
     code: string;
@@ -84,12 +78,6 @@ const en: LocaleMessages = {
     viewAll: 'View All',
   },
   publications: {
-    searchPlaceholder: 'Search publications...',
-    filters: 'Filters',
-    year: 'Year',
-    type: 'Type',
-    category: 'Category',
-    noResults: 'No publications found matching your criteria.',
     abstract: 'Abstract',
     bibtex: 'BibTeX',
     code: 'Code',
@@ -135,12 +123,6 @@ const zh: LocaleMessages = {
     viewAll: '查看全部',
   },
   publications: {
-    searchPlaceholder: '搜索论文...',
-    filters: '筛选',
-    year: '年份',
-    type: '类型',
-    category: '类别',
-    noResults: '没有找到符合条件的论文。',
     abstract: '摘要',
     bibtex: 'BibTeX',
     code: '代码',
